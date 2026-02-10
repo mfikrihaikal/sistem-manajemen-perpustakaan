@@ -1,0 +1,319 @@
+  /* 1. VARIABEL WARNA (CORE) */
+:root {
+    --brand-primary: #4f46e5;
+    --brand-danger: #ef4444;
+    --brand-dark: #0f172a;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --table-header-bg: #f1f5f9;
+    --table-border: #f1f5f9;
+    --input-bg: #ffffff;
+    /* Extra untuk badge agar tidak silau */
+    --status-bg: #dcfce7;
+    --status-text: #166534;
+}
+
+[data-theme="dark"] {
+    --brand-dark: #f1f5f9;
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --border-color: #334155;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --table-header-bg: #1e293b; /* Menyesuaikan bg-card */
+    --table-border: #334155;
+    --input-bg: #0f172a;
+    /* Penyesuaian Badge di Dark Mode */
+    --status-bg: rgba(22, 101, 52, 0.2);
+    --status-text: #4ade80;
+}
+/* FIX: Memaksa Bootstrap text-muted mengikuti tema */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* FIX: Placeholder Styling */
+::placeholder { color: var(--text-muted) !important; opacity: 0.7; }
+:-ms-input-placeholder { color: var(--text-muted) !important; }
+::-ms-input-placeholder { color: var(--text-muted) !important; }
+
+/* 2. BASE STYLES */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main); /* Menggunakan text-main agar lebih konsisten */
+    letter-spacing: -0.01em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. NAVBAR & BRAND */
+.navbar-minimal {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 0;
+    transition: background-color 0.3s ease;
+}
+.brand-logo {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--brand-dark);
+    letter-spacing: -0.05em;
+    text-decoration: none;
+}
+.brand-logo i { color: var(--brand-primary); }
+
+/* 4. TOGGLE BUTTONS */
+.toggle-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.toggle-btn:hover {
+    background: var(--brand-primary);
+    color: white;
+    border-color: var(--brand-primary);
+}
+
+/* 5. CARD SYSTEM */
+.card-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 6. FORM CONTROLS */
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+.form-control, .form-select {
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+}
+
+/* 7. SEARCH BOX */
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+.search-box input {
+    padding-left: 38px;
+}
+
+/* 8. TABLE OPTIMIZATION (DARK MODE READY) */
+.table-modern {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-modern thead th {
+    background: var(--table-header-bg);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.table-modern tbody td {
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    color: var(--text-main);
+    background-color: var(--bg-card); /* Memastikan cell mengikuti warna card */
+}
+
+/* 9. ACTION BUTTONS */
+.btn-delete {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--border-color); /* Mengikuti border tema */
+    background: var(--bg-card);
+    color: var(--brand-danger);
+    transition: all 0.2s;
+}
+.btn-delete:hover {
+    background: var(--brand-danger);
+    color: #fff;
+    border-color: var(--brand-danger);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-primary-modern {
+    background: var(--brand-primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* 10. PAGINATION - MODERN SLIDER STYLE */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Track Utama (Slider Background) */
+#paginationControls {
+    display: flex;
+    align-items: center;
+    background: var(--bg-body); /* Gunakan warna background body agar kontras dengan kartu */
+    padding: 6px;
+    border-radius: 50px; /* Bentuk Pill/Slider */
+    border: 1px solid var(--border-color);
+    list-style: none;
+    margin: 0;
+}
+
+/* Item Wrapper */
+.page-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Tombol Lingkaran */
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.5rem;
+    margin: 0 2px;
+    border-radius: 50% !important; /* Paksa jadi bulat */
+    border: none !important; /* Hilangkan border kotak */
+    background: transparent;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    font-size: 0.9rem;
+    pointer-events: none; /* supaya klik tetap ke input */
+}
+
+.search-box input {
+    padding-left: 38px;
+}
+
+/* ubah warna icon kalender saat dark */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.9;
+}
+
+
+/* Efek Hover */
+.page-link:hover:not(.disabled) {
+    background: rgba(var(--brand-primary-rgb), 0.1); /* Tipis-tipis saja */
+    color: var(--brand-primary);
+    transform: translateY(-2px);
+}
+
+/* State Aktif (Yang Menonjol di Slider) */
+.page-item.active .page-link {
+    background: var(--brand-primary) !important;
+    color: white !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Efek mengambang */
+    transform: scale(1.1);
+}
+
+/* Navigasi Prev/Next Khusus */
+.page-item:first-child .page-link,
+.page-item:last-child .page-link {
+    background: var(--bg-card);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* State Disabled */
+.page-item.disabled .page-link {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: transparent !important;
+}
+
+/* Responsif untuk Mobile */
+@media (max-width: 576px) {
+    .pagination-container {
+        justify-content: center;
+        flex-direction: column-reverse;
+    }
+}
+/* 11. STATUS BADGE */
+.badge-status {
+    padding: 0.35em 0.75em;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    display: inline-block;
+}
+.status-active { 
+    background: var(--status-bg); 
+    color: var(--status-text); 
+}
+
+/* 12. TYPOGRAPHY */
+.text-id { font-weight: 600; color: var(--text-muted); font-family: monospace; }
+.member-name { font-weight: 600; color: var(--brand-dark); }
+.book-title { color: var(--text-main); }
+
+/* 13. BOOTSTRAP OVERRIDES (Jika menggunakan Bootstrap) */
+[data-theme="dark"] .btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+[data-theme="dark"] .border-top {
+    border-color: var(--border-color) !important;
+}
